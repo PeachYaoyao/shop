@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="styles/demo.css" />
+</head>
+
+<body>
+<div id="app">
+    <table>
+        <thead>
+        <tr>
+            <th></th>
+            <th>id</th>
+            <th>hero_name</th>
+            <th>title</th>
+            <th>new_type</th>
+            <th>hero_type</th>
+            <th>skins</th>
+            <th>survival_percent</th>
+            <th>attack_percent</th>
+            <th>skill_percent</th>
+            <th>difficulty_percent</th>
+            <th>hero_type_name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="hero in heros">
+            <td><img :src="'pvp_images/'+hero.id+'.jpg'" width="50px" height="50px"/></td>
+            <td>{{hero.id}}</td>
+            <td>{{hero.heroName}}</td>
+            <td>{{hero.title}}</td>
+            <td>{{hero.newType}}</td>
+            <td>{{hero.heroType}}</td>
+            <td>{{hero.skins}}</td>
+            <td>{{hero.survivalPercent}}</td>
+            <td>{{hero.attackPercent}}</td>
+            <td>{{hero.skillPercent}}</td>
+            <td>{{hero.difficultyPercent}}</td>
+            <td>{{hero.heroTypeName}}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+<script src="js/vue.global.js"></script>
+<script src="js/axios.min.js"></script>
+<script>
+
+
+
+    const { createApp } = Vue;
+    const app = createApp({
+        data() {
+            return {
+                heros:[]
+            }
+        },
+        methods: {
+            getData()
+            {
+                axios.get('http://127.0.0.1:8080/heros/heros')
+                .then((res) =>{
+                    console.log(res)
+                    this.heros = res.data
+                }, error => {
+                    console.log(error.response)
+                }).catch(function (err) {
+                    console.log(err)
+                })
+            },
+        },
+        mounted() {
+            this.getData()
+        }
+    }).mount('#app')
+
+</script>
+
+</html>
